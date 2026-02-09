@@ -1,0 +1,26 @@
+{
+  "name": "cube-matrix-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "remotion studio src/Root.tsx",
+    "build": "remotion render src/Root.tsx CubeMatrix3D out/cube-matrix.mp4",
+    "serve": "remotion serve src/Root.tsx"
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.122.0",
+    "@react-three/fiber": "^9.5.0",
+    "@remotion/cli": "4.0.420",
+    "@remotion/three": "^4.0.420",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.420",
+    "three": "^0.160.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.3",
+    "@types/three": "0.160.0",
+    "typescript": "latest"
+  }
+}

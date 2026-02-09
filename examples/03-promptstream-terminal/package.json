@@ -1,0 +1,21 @@
+{
+  "name": "promptstream-terminal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "remotion studio src/Root.tsx",
+    "build": "remotion render src/Root.tsx TerminalAnimation out/terminal.mp4",
+    "serve": "remotion serve src/Root.tsx"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.420",
+    "@remotion/cli": "4.0.420"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.3",
+    "typescript": "latest"
+  }
+}
