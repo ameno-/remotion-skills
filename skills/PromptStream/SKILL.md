@@ -1,42 +1,36 @@
 # ⌨️ PromptStream
 
-Realistic terminal animations. Characters type sequentially, commands execute, output appears with realistic timing.
+Realistic terminal animations. Characters type sequentially, output appears with realistic timing.
 
----
+## 🎯 Interview
 
-## 🎯 Interview Prompts
-
-Answer these to generate your terminal:
-
-### 1. Title
-What is this about?
+**1. Title**
+What is this terminal session about?
 > Example: "Claude Code Installation"
 
-### 2. Prompt
+**2. Prompt**
 Terminal prompt style?
 > Example: ~/ai-assistant $
-> Example: root@server:~ #
 
-### 3. Commands
+**3. Commands**
 List each command with output:
 
 | Field | Description |
 |-------|-------------|
-| `input` | Exact command |
-| `output` | Lines of output (comma-separated) |
-| `error` | true if error output |
+| input | Exact command |
+| output | Lines of output (comma-separated) |
+| error | true if error output |
 
-> Example: npm install -g claude-code, added 142 packages in 3s, ✅ Claude Code installed
+> Example: npm install -g claude-code, added 142 packages, ✅ Done
 
-### 4. Theme
-Color scheme?
+**4. Theme**
 - `dark` — Tokyo Night
 - `dracula` — Dracula
 - `monokai` — Monokai
 - `github-dark` — GitHub Dark
 
-### 5. Duration
-Seconds (leave blank for auto)?
+**5. Duration**
+Override seconds? (leave blank for auto)
 
 ---
 
@@ -51,21 +45,21 @@ Seconds (leave blank for auto)?
     { "input": "cd projects", "output": [] },
     { "input": "mkdir ai-assistant", "output": [] },
     { "input": "cd ai-assistant", "output": [] },
-    { "input": "npm install -g @anthropic-ai/claude-code", "output": ["added 142 packages in 3s", "✅ Claude Code installed globally"] },
-    { "input": "claude --version", "output": ["Claude Code v1.0.4"] },
-    { "input": "claude", "output": ["👋 Hello! I'm Claude Code.", "How can I help you today?"] }
+    { "input": "npm install -g @anthropic-ai/claude-code", "output": ["added 142 packages", "✅ Claude Code installed"] },
+    { "input": "claude --version", "output": ["Claude Code v1.0.4"] }
   ],
-  "typingSpeed": 2,
-  "durationInFrames": 300
+  "typingSpeed": 2
 }
 ```
 
+Copy into your Remotion component.
+
 ---
 
-## 🎨 Design Tokens
+## 🎨 Themes
 
 ```typescript
-const THEME = {
+const THEMES = {
   dark: {
     bg: '#1a1b26',
     chrome: '#24283b',
@@ -77,17 +71,9 @@ const THEME = {
 };
 ```
 
----
-
 ## ⏱️ Timing
 
 - Typing: 2 frames/char
 - Output delay: 15 frames
 - Line stagger: 4 frames
 - Between commands: 20 frames
-
----
-
-## 🏃 Example
-
-See: `examples/03-promptstream-terminal/`

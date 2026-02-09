@@ -1,49 +1,37 @@
 # 🕸️ Synapse
 
-Animated architecture diagrams & data flow visualizations. Nodes cascade in, edges draw progressively, data packets pulse along paths.
+Animated architecture diagrams & data flow visualizations. Nodes cascade in, edges draw, data packets pulse along paths.
 
----
+## 🎯 Interview
 
-## 🎯 Interview Prompts
-
-Answer these to generate your animation:
-
-### 1. Title
+**1. Title**
 What does this diagram show?
 > Example: "Full Stack Request Flow"
 
-### 2. Nodes
-List each component:
+**2. Nodes**
+List each component (id, label, type, x, y):
 
-| Field | Description |
-|-------|-------------|
-| `id` | Unique name (e.g., "client", "api-gateway") |
-| `label` | Display text |
-| `type` | client / api / service / database / cache / queue |
-| `x, y` | Position (0-100 grid) |
+| type | Options |
+|------|---------|
+| id | Unique name (e.g., "client", "api") |
+| label | Display text |
+| type | client / api / service / database / cache / queue |
+| x, y | Position on 0-100 grid |
 
 > Example: client, 🖥️ Client, client, 8, 45
 
-### 3. Edges
-Define connections:
-
-| Field | Description |
-|-------|-------------|
-| `from` | Source node id |
-| `to` | Target node id |
-| `label` | Optional edge label |
+**3. Edges**
+Define connections (from→to, optional label):
 
 > Example: client→api-gateway, HTTPS
 
-### 4. Animation Style
-How should it flow?
-- `sequential` — left to right cascade
+**4. Animation Style**
+- `sequential` — cascade left to right
 - `parallel` — all at once
-- `pulse` — emphasize data movement
+- `pulse` — emphasize data flow
 
-### 5. Duration
-Seconds?
-> Example: 6
+**5. Duration**
+Seconds (default: 6)?
 
 ---
 
@@ -68,35 +56,27 @@ Seconds?
 }
 ```
 
+Copy this JSON into your Remotion component.
+
 ---
 
-## 🎨 Design Tokens
+## 🎨 Tokens
 
 ```typescript
 const COLORS = {
   bg: '#0a0a0f',
-  grid: '#1e293b',
   client: '#8b5cf6',
   api: '#ef4444',
   service: '#3b82f6',
   database: '#10b981',
   cache: '#06b6d4',
-  queue: '#f59e0b',
   edge: '#334155',
   text: '#f8fafc',
 };
 ```
 
----
-
 ## ⏱️ Timing
 
 - Node entry: 12 frames stagger
 - Edge draw: 20 frames
-- Packet pulse: loops after edges complete
-
----
-
-## 🏃 Example
-
-See: `examples/02-synapse-fullstack/`
+- Packet pulse: loops after edges
